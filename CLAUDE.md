@@ -16,7 +16,7 @@ DM Forge: A Progressive Web App (PWA) dungeon master toolkit for tabletop RPG. B
 - This repo is public on purpose. Don't make it private.
 
 ## How builds work
-Push to `main` → GitHub Actions runs the checks (`.github/basic_checks.py` + `node --test tests/`).
+Push to `main` → GitHub Actions runs the checks (`.github/basic_checks.py` + `node --test tests/*.test.js`).
 Run `python3 .github/basic_checks.py` before pushing.
 
 ## More detail

@@ -18,4 +18,4 @@ jobs:
       - name: Basic checks (code parses, links, JSON)
         run: python3 .github/basic_checks.py
       - name: App tests
-        run: node --test tests/
+        run: node --test tests/*.test.js
