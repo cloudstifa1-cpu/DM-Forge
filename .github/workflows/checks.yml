@@ -1,0 +1,21 @@
+name: Checks
+
+# Runs on every push to main, or by hand from the Actions tab ("Run workflow").
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Basic checks (code parses, links, JSON)
+        run: python3 .github/basic_checks.py
+      - name: App tests
+        run: node --test tests/
